@@ -1,9 +1,11 @@
 package com.max.blog.config;
 
+import com.max.blog.domain.entities.User;
 import com.max.blog.repositories.UserRepository;
 import com.max.blog.security.BlogUserDetailsService;
 import com.max.blog.security.JwtAuthenticationFilter;
 import com.max.blog.services.AuthenticationService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -21,6 +23,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
+    @Value("${app.test-user.email}")
+    private String testUserEmail;
+
+    @Value("${app.test-user.password}")
+    private String testUserPassword;
+
+
+
     @Bean
     public JwtAuthenticationFilter jwtAuthenticationFilter(AuthenticationService authenticationService) {
         return new JwtAuthenticationFilter(authenticationService);
@@ -28,7 +38,20 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(UserRepository userRepository) {
-        return new BlogUserDetailsService(userRepository);
+        BlogUserDetailsService blogUserDetailsService = new BlogUserDetailsService(userRepository);
+
+        //not for production
+        String email = testUserEmail;
+        userRepository.findByEmail(email).orElseGet(() -> {
+            User newUser = User.builder()
+                    .name("Test user")
+                    .email(email)
+                    .password(passwordEncoder().encode(testUserPassword))
+                    .build();
+            return userRepository.save(newUser);
+        });
+
+        return  blogUserDetailsService;
     }
 
     @Bean
