@@ -1,7 +1,7 @@
 package com.max.blog.controllers;
 
 import com.max.blog.domain.dtos.CreateTagsRequests;
-import com.max.blog.domain.dtos.TagsResponse;
+import com.max.blog.domain.dtos.TagDto;
 import com.max.blog.domain.entities.Tag;
 import com.max.blog.mappers.TagMapper;
 import com.max.blog.services.TagService;
@@ -22,16 +22,16 @@ public class TagController {
     private final TagMapper tagMapper;
 
     @GetMapping
-    public ResponseEntity<List<TagsResponse>> getAllTags() {
+    public ResponseEntity<List<TagDto>> getAllTags() {
        List<Tag> tags = tagService.getTags();
-       List<TagsResponse> tagsResponses = tags.stream().map(tagMapper::toTagResponse).toList();
-       return ResponseEntity.ok(tagsResponses);
+       List<TagDto> tagsRespons = tags.stream().map(tagMapper::toTagResponse).toList();
+       return ResponseEntity.ok(tagsRespons);
     }
 
     @PostMapping
-    public ResponseEntity<List<TagsResponse>> createTags(@RequestBody CreateTagsRequests createTagsRequests) {
+    public ResponseEntity<List<TagDto>> createTags(@RequestBody CreateTagsRequests createTagsRequests) {
         List<Tag> savedTags = tagService.createTags(createTagsRequests.getNames());
-        List<TagsResponse> createdTagResponses = savedTags.stream().map(tagMapper::toTagResponse).toList();
+        List<TagDto> createdTagResponses = savedTags.stream().map(tagMapper::toTagResponse).toList();
         return new ResponseEntity<>(createdTagResponses, HttpStatus.CREATED);
     }
 

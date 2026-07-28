@@ -1,7 +1,7 @@
 package com.max.blog.mappers;
 
 import com.max.blog.domain.PostStatus;
-import com.max.blog.domain.dtos.TagsResponse;
+import com.max.blog.domain.dtos.TagDto;
 import com.max.blog.domain.entities.Post;
 import com.max.blog.domain.entities.Tag;
 import org.mapstruct.Mapper;
@@ -14,7 +14,7 @@ import java.util.Set;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface TagMapper {
     @Mapping(target = "postCount", source = "posts", qualifiedByName = "calculatePostCount")
-    TagsResponse toTagResponse(Tag tag);
+    TagDto toTagResponse(Tag tag);
 
     @Named("calculatePostCount")
     default Integer calculatePostCount(Set<Post> posts){
