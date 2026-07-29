@@ -1,5 +1,7 @@
 package com.max.blog.controllers;
 
+import com.max.blog.domain.CreatePostRequest;
+import com.max.blog.domain.dtos.CreatePostRequestDto;
 import com.max.blog.domain.dtos.PostDto;
 import com.max.blog.domain.entities.Post;
 import com.max.blog.domain.entities.User;
@@ -7,6 +9,7 @@ import com.max.blog.mappers.PostMapper;
 import com.max.blog.services.PostService;
 import com.max.blog.services.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,5 +40,16 @@ public class PostController {
         List<Post> draftPosts = postService.getDraftPosts(loggedInIser);
         List<PostDto> postDtos = draftPosts.stream().map(postMapper::toDto).toList();
         return ResponseEntity.ok(postDtos);
+    }
+
+    @PostMapping
+    public ResponseEntity<PostDto> createPost(
+            @RequestBody CreatePostRequestDto createPostRequestDto,
+            @RequestAttribute UUID userId) {
+        User loggedInIser = userService.getUserById(userId);
+        CreatePostRequest createPostRequest = postMapper.toCreatePostRequest(createPostRequestDto);
+        Post createdPost = postService.createPost(loggedInIser, createPostRequest);
+        PostDto createdPostDto = postMapper.toDto(createdPost);
+        return new ResponseEntity<>(createdPostDto, HttpStatus.CREATED);
     }
 }

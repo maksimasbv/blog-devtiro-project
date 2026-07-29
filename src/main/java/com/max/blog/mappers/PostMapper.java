@@ -1,5 +1,7 @@
 package com.max.blog.mappers;
 
+import com.max.blog.domain.CreatePostRequest;
+import com.max.blog.domain.dtos.CreatePostRequestDto;
 import com.max.blog.domain.dtos.PostDto;
 import com.max.blog.domain.entities.Post;
 import org.mapstruct.Mapper;
@@ -14,4 +16,5 @@ public interface PostMapper {
     @Mapping(target = "tags", source = "tags")
     PostDto toDto(Post post);
 
+    CreatePostRequest toCreatePostRequest(CreatePostRequestDto dto);
 }
