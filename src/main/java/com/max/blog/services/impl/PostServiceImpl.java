@@ -4,6 +4,7 @@ import com.max.blog.domain.PostStatus;
 import com.max.blog.domain.entities.Category;
 import com.max.blog.domain.entities.Post;
 import com.max.blog.domain.entities.Tag;
+import com.max.blog.domain.entities.User;
 import com.max.blog.repositories.PostRepository;
 import com.max.blog.services.CategoryService;
 import com.max.blog.services.PostService;
@@ -53,5 +54,10 @@ public class PostServiceImpl implements PostService {
         }
 
         return postRepository.findAllByStatus(PostStatus.PUBLISHED);
+    }
+
+    @Override
+    public List<Post> getDraftPosts(User user) {
+        return postRepository.findAllByAuthorAndStatus(user, PostStatus.DRAFT);
     }
 }
